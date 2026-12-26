@@ -1,6 +1,6 @@
 # Frutería Alberto · Página web
 
-Web estática de una sola página para **Frutería Alberto** (C/ Ledesma, 60, Salamanca).
+Web estática de una sola página para **Frutería Alberto** (Ctra. de Ledesma, 60, Salamanca).
 
 - Hecha con HTML, CSS y JavaScript sin frameworks ni backend.
 - Sin cookies, analítica ni peticiones a servicios externos salvo los enlaces de WhatsApp, teléfono, correo y Google Maps.
@@ -28,14 +28,15 @@ Después entra en `http://localhost:8000`.
 
 ## Añadir fotos
 
-Las cuatro galerías están preparadas para funcionar solas:
+Las tres galerías están preparadas para funcionar solas:
 
-- `fruta` → `assets/img/fruta/`
-- `verdura` → `assets/img/verdura/`
-- `cesta-regalo` → `assets/img/cesta-regalo/`
-- `navidad` → `assets/img/navidad/`
+- `fruta` (Fruta) → `assets/img/fruta/`
+- `verdura` (Verdura) → `assets/img/verdura/`
+- `cestas` (Cestas para regalo y de Navidad) → `assets/img/cestas/`
 
 Mientras no haya fotos, la web muestra tarjetas con la ilustración de cada categoría y el aviso «Foto próximamente».
+
+En el apartado `cestas` van juntas las fotos de cestas para regalo y las de Navidad. Para que los marcadores de Navidad sigan usando su ilustración propia, cada marcador admite la propiedad opcional `ilustracion` (`"illus-cesta"` o `"illus-navidad"`); las fotos reales no la necesitan.
 
 Para poner fotos reales:
 
@@ -72,7 +73,7 @@ Los datos actuales son:
 
 - WhatsApp y teléfono: `660 993 204` (`+34660993204` para los enlaces)
 - Correo: `fatimafruta@gmail.com`
-- Dirección: `C/ Ledesma, 60 · Salamanca`
+- Dirección: `Ctra. de Ledesma, 60 · Salamanca`
 - Horario: `09:00 – 14:30` y `17:00 – 20:00`
 
 Para cambiarlos, busca y reemplaza en `index.html`:
@@ -80,13 +81,14 @@ Para cambiarlos, busca y reemplaza en `index.html`:
 - `34660993204` dentro de los enlaces de WhatsApp y en `tel:+34660993204`.
 - El teléfono visible aparece como `660&nbsp;993&nbsp;204` (con espacios que no se parten al final de línea) y como `660 993 204` en los `aria-label`; cambia ambas formas.
 - `fatimafruta@gmail.com`.
-- La dirección y el enlace de Google Maps (`Calle%20Ledesma%2060...`).
+- La dirección y el enlace de Google Maps (`Carretera%20de%20Ledesma%2060...`).
 - Los horarios en la barra superior, el apartado de contacto y el pie de página.
 - El mensaje de WhatsApp está codificado en el parámetro `?text=` de cada enlace. Si lo cambias, codifícalo de nuevo (por ejemplo con `encodeURIComponent`).
 - El bloque JSON-LD del `<head>` también contiene el teléfono, el correo y la dirección.
 
 ## Notas de diseño
 
+- Apartados: Fruta, Verdura y Cestas para regalo y de Navidad, además de Inicio y Contacto.
 - Colores principales: fondo `#F9FAF8`, principal `#2D6A4F`, acento `#F48C06`.
 - El botón «Haz tu pedido» abre WhatsApp con el mensaje: «Hola, Frutería Alberto. Me gustaría hacer un pedido.».
 - En móvil hay un botón fijo inferior con «Haz tu pedido».

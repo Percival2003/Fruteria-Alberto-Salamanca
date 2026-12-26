@@ -6,13 +6,15 @@
      --------------------------------------------------------------------------
      Para añadir fotos reales:
        1. Guarda la imagen en la carpeta de su apartado dentro de assets/img/.
-       2. Añade un objeto a la lista "fotos" con estas propiedades:
+       2. Añade un objeto a la lista "fotos" de su apartado (fruta, verdura o cestas) con estas propiedades:
             src    → ruta del archivo, por ejemplo "assets/img/fruta/naranjas.jpg"
             alt    → descripción de la foto para personas que no pueden verla
             titulo → (opcional) texto que aparece sobre la foto
 
      Mientras "fotos" esté vacía, se muestran los marcadores de posición.
      En cuanto añadas al menos una foto a un apartado, sus marcadores desaparecen.
+     Cada marcador admite "ilustracion" opcional ("illus-cesta" o "illus-navidad")
+     para usar una ilustración distinta a la del apartado.
      ========================================================================== */
   const GALERIAS = {
     fruta: {
@@ -39,28 +41,20 @@
         { tono: "peach", titulo: "Para tu cocina" },
       ],
     },
-    "cesta-regalo": {
-      etiqueta: "Cesta de regalo",
+    cestas: {
+      etiqueta: "Cestas",
       ilustracion: "illus-cesta",
       fotos: [
-        // { src: "assets/img/cesta-regalo/cesta.jpg", alt: "Cesta de regalo con fruta variada", titulo: "Cesta para regalar" },
+        // { src: "assets/img/cestas/cesta.jpg", alt: "Cesta para regalo con fruta variada", titulo: "Cesta para regalar" },
+        // { src: "assets/img/cestas/cesta-navidad.jpg", alt: "Cesta de Navidad con productos de temporada", titulo: "Cesta de Navidad" },
       ],
       placeholders: [
         { tono: "cream", titulo: "Cesta para regalar" },
         { tono: "rose", titulo: "Un detalle especial" },
         { tono: "butter", titulo: "Para sorprender" },
-      ],
-    },
-    navidad: {
-      etiqueta: "Navidad",
-      ilustracion: "illus-navidad",
-      fotos: [
-        // { src: "assets/img/navidad/cesta-navidad.jpg", alt: "Cesta de Navidad con productos de temporada", titulo: "Cesta de Navidad" },
-      ],
-      placeholders: [
-        { tono: "cream", titulo: "Cesta de Navidad" },
-        { tono: "sage", titulo: "Detalles de fiesta" },
-        { tono: "peach", titulo: "Para compartir" },
+        { tono: "cream", titulo: "Cesta de Navidad", ilustracion: "illus-navidad" },
+        { tono: "sage", titulo: "Detalles de fiesta", ilustracion: "illus-navidad" },
+        { tono: "peach", titulo: "Para compartir", ilustracion: "illus-navidad" },
       ],
     },
   };
@@ -88,7 +82,7 @@
     svg.setAttribute("viewBox", "0 0 240 200");
     svg.setAttribute("focusable", "false");
     const use = document.createElementNS(SVG_NS, "use");
-    use.setAttribute("href", `#${datos.ilustracion || "illus-fruta"}`);
+    use.setAttribute("href", `#${item.ilustracion || datos.ilustracion || "illus-fruta"}`);
     svg.append(use);
     art.append(svg);
 

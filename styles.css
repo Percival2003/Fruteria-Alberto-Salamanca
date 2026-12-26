@@ -541,6 +541,7 @@ a.topbar__item:hover {
     padding: 13px 14px;
     border-radius: 12px;
     font-size: 1rem;
+    white-space: normal;
   }
 
   .nav__link::after {
@@ -1094,7 +1095,6 @@ a.topbar__item:hover {
 
 .catalogo--verdura,
 .catalogo--cesta,
-.catalogo--navidad,
 .contacto {
   margin-top: calc(-1 * var(--curve));
   border-radius: var(--curve) var(--curve) 0 0;
@@ -1153,26 +1153,6 @@ a.topbar__item:hover {
   height: 104px;
   border-radius: 50%;
   background: rgba(244, 140, 6, .14);
-  pointer-events: none;
-}
-
-.catalogo--navidad {
-  z-index: 4;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 94% 4%, rgba(244, 140, 6, .18), transparent 23%),
-    linear-gradient(180deg, #FFF5E7 0%, #FFF0DC 100%);
-}
-
-.catalogo--navidad::before {
-  content: "";
-  position: absolute;
-  top: -88px;
-  right: -64px;
-  width: 268px;
-  height: 268px;
-  border: 1px dashed rgba(244, 140, 6, .38);
-  border-radius: 50%;
   pointer-events: none;
 }
 
@@ -1262,10 +1242,6 @@ a.topbar__item:hover {
 
 .catalogo--cesta .text-link:hover {
   color: var(--white);
-}
-
-.catalogo--navidad .kicker {
-  color: var(--green-deep);
 }
 
 /* ---------- Galerías ---------- */
@@ -1635,7 +1611,6 @@ a.topbar__item:hover {
 
   .catalogo--verdura,
   .catalogo--cesta,
-  .catalogo--navidad,
   .contacto {
     padding-top: calc(var(--curve) + 24px);
   }
